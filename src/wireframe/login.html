@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Role-Aware Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #102a43;
+            background-color: #f1f5f8;
+        }
+
+        /* * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+        }
+
+        .layout {
+            width: min(100%, 1080px);
+            display: grid;
+            gap: 32px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        }
+
+        .panel {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 24px 40px -20px rgba(15, 23, 42, 0.28);
+            padding: 32px;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            color: #102a43;
+        }
+
+        p.lead {
+            margin-top: 10px;
+            color: #627d98;
+        }
+
+        form {
+            margin-top: 28px;
+            display: grid;
+            gap: 18px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid #cbd2d9;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #3a7afe;
+            box-shadow: 0 0 0 4px rgba(58, 122, 254, 0.18);
+        }
+
+        button[type="submit"] {
+            border: none;
+            border-radius: 12px;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, #3a7afe, #1f57d6);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(1px);
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: #7b8794;
+            margin-top: 4px;
+        }
+
+        .status {
+            min-height: 24px;
+            font-size: 0.95rem;
+        }
+
+        .status.error {
+            color: #d64545;
+        }
+
+        .status.success {
+            color: #1f9d55;
+        }
+
+        .card {
+            border-radius: 16px;
+            border: 1px solid #d9e2ec;
+            background: #f8fafc;
+            padding: 22px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(58, 122, 254, 0.15);
+            color: #1f57d6;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .menu-list {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+        }
+
+        .menu-list li {
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid #d9e2ec;
+            font-weight: 600;
+            color: #102a43;
+        }
+
+        .token-box {
+            font-size: 0.85rem;
+            word-break: break-all;
+            background: #102a43;
+            color: #f1f5f8;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            width: min(100%, 420px);
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 40px 70px rgba(15, 23, 42, 0.35);
+            display: grid;
+            gap: 18px;
+        }
+
+        .role-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #d9e2ec;
+            border-radius: 14px;
+            padding: 16px;
+            background: #f8fafc;
+            gap: 12px;
+        }
+
+        .role-option strong {
+            font-size: 1.05rem;
+            color: #102a43;
+        }
+
+        .role-option span {
+            display: block;
+            color: #7b8794;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .role-option button {
+            border: none;
+            border-radius: 999px;
+            padding: 10px 16px;
+            background: #3a7afe;
+            color: #ffffff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 18px;
+            }
+
+            .panel {
+                padding: 24px;
+            }
+
+            .modal {
+                padding: 24px;
+            }
+        } */
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <section class="panel" aria-labelledby="login-title">
+            <h1 id="login-title">Login</h1>
+            <p class="lead">Gunakan kredensial database untuk melihat bagaimana role membatasi menu.</p>
+            <form id="login-form" autocomplete="on">
+                <div>
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" autocomplete="username" placeholder="Masukkan username" required />
+                    <!-- <div class="hint">Contoh: <code>dimas</code> atau <code>zikri</code>.</div> -->
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+                    <!-- <div class="hint">Gunakan password sesuai data user di database.</div> -->
+                </div>
+                <button type="submit">Masuk</button>
+                <div class="status" role="alert" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section class="panel" aria-live="polite">
+            <div class="card" id="session-card" hidden>
+                <span class="badge" id="session-role">Role Aktif</span>
+                <div>
+                    <h2 id="session-title">Dashboard</h2>
+                    <p id="session-description"></p>
+                </div>
+                <div>
+                    <h3>Akses Menu</h3>
+                    <ul class="menu-list" id="session-menu"></ul>
+                </div>
+                <!-- <div>
+                    <h3>Access Token</h3>
+                    <div class="token-box" id="session-token"></div>
+                </div> -->
+            </div>
+            <br />
+
+            <div class="card" id="guide-card">
+                <h2>Simulasi</h2>
+                <ul class="menu-list">
+                    <li>Login single-role akan langsung diarahkan ke dashboard.</li>
+                    <li>Login multi-role menampilkan popup pemilihan role.</li>
+                    <li>Menu ditarik dari endpoint <code>/api/menus/user-access</code> menggunakan token JWT.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <div class="overlay" id="role-overlay" role="dialog" aria-modal="true" aria-labelledby="role-title" aria-hidden="true" tabindex="-1">
+        <div class="modal">
+            <div>
+                <h2 id="role-title">Pilih Role</h2>
+                <p>Pilih salah satu role untuk melanjutkan.</p>
+            </div>
+            <div id="role-options"></div>
+        </div>
+    </div>
+
+    <script type="module" src="/login.js"></script>
+</body>
+</html>
